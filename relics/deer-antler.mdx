@@ -1,0 +1,71 @@
+---
+title: "Deer Antler — Mount Entities on Your Antlers"
+description: "The Deer Antler is a head-slot relic from Twilight Forest loot tables. Its active ability lets you mount a nearby entity onto your antlers as a passenger."
+---
+
+The Deer Antler is a head-slot relic that transforms you into a living mount — for other entities. By activating its ability, you can scoop up a nearby creature and carry it on your antlers as a passenger, granting you full control over where it goes and protecting it from damage while it rides.
+
+<Info>
+  **Drop source:** Twilight Forest general loot tables (not a direct boss drop).<br />
+  **Curios slot:** Head.
+</Info>
+
+## Ability: On the Horns!
+
+**On the Horns!** is an **instantaneous active ability**. When you cast it, the following happens:
+
+1. A raycast is performed from your eye position in the direction you're looking, up to your entity interaction range.
+2. The first living entity within range that you have line of sight to is evaluated.
+3. If that entity's **bounding box volume** (width × height × depth) is less than or equal to the `entity_volume` stat, it is mounted onto you as a passenger and tagged with the `reliquified_twilight_forest:on_antlers` persistent data key.
+4. Casting again while you already have a passenger will attempt to dismount them.
+
+The entity is considered "on the antlers" for as long as it remains your passenger with the tag set. The tag is removed when the entity dismounts for any reason.
+
+### Stats
+
+| Stat | Starting range | Per level upgrade |
+|---|---|---|
+| Entity volume | 0.5–2.0 (m³) | ×2.0 multiplicative per level |
+
+Maximum level is **5**. The ability is leveled using **Square Orange gems**.
+
+### Volume reference
+
+Bounding box volume is `width × height × depth`. A few reference values:
+
+| Entity | Approx. volume |
+|---|---|
+| Chicken | ~0.2 |
+| Pig | ~0.9 |
+| Cow | ~1.4 |
+| Horse (standing) | ~2.6 |
+| Player | ~0.4 |
+
+At starting volume (0.5–2.0), you can carry most small to medium mobs. At higher levels the multiplier increases dramatically, potentially allowing larger entities.
+
+### Passenger protection
+
+Entities riding you via On the Horns! are **immune to incoming damage** while they remain your passenger. This is enforced on every `LivingIncomingDamageEvent` — if the damage source targets an entity that is your passenger with the antler tag, the damage is cancelled.
+
+### Network packets
+
+The ability uses three network packets to synchronize state:
+
+| Packet | Purpose |
+|---|---|
+| `CastRideAlongAbilityPacket` | Sent to server when you cast the ability; includes target entity ID and whether you're mounting or dismounting |
+| `EntityStopRidingPacket` | Sent when the passenger dismounts (unequip, explicit dismount, or entity mount event) |
+
+<Tip>
+  Use this ability to transport important mobs across distances, to pull enemies out of dangerous terrain, or to create chaotic combat situations where an enemy is forced to travel with you. The passenger cannot act independently while mounted, so larger or more dangerous mobs become temporarily neutralized.
+</Tip>
+
+## Leveling
+
+| Source | Gem |
+|---|---|
+| Ride Along | Square Orange |
+
+Maximum relic level: **5**.
+
+Experience is granted every 60 ticks (3 seconds) while you have a passenger on your antlers.

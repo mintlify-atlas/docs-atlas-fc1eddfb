@@ -1,0 +1,69 @@
+---
+title: 'Configuring Reliquified Twilight Forest Ore Scanner'
+description: 'Learn how to configure Reliquified Twilight Forest, including the ore scanner toggle for the Goblin Nose relic and when to enable or disable it safely.'
+---
+
+Reliquified Twilight Forest has a single configurable option. It controls a feature that can cause performance issues in certain modpack setups, so it is **disabled by default**. This page explains what it does, why it is off by default, and how to change it.
+
+## Config file location
+
+The mod's config file is generated at:
+
+```
+.minecraft/config/reliquified_twilight_forest-common.toml
+```
+
+If the file doesn't exist yet, launch the game once with the mod installed and it will be created automatically.
+
+## Configuration options
+
+<AccordionGroup>
+  <Accordion title="enabledOreScanner" icon="magnifying-glass" defaultOpen={true}>
+    Controls whether the **Goblin Nose** relic's ore-scanning feature is active.
+
+    | Field | Value |
+    |-------|-------|
+    | Key | `enabledOreScanner` |
+    | Type | Boolean |
+    | Default | `false` |
+
+    **What it does:** When enabled, the Goblin Nose relic scans nearby blocks to detect ores and highlights them for the player. When disabled, that detection logic does not run.
+
+    **Why it is disabled by default:** The ore scanner processes block data in the player's field of view. Any mechanism that frequently places or removes blocks — such as Create contraptions, quarry machines, or automated builders — will cause the scanner to re-evaluate large numbers of blocks per tick. This leads to significant server-side lag and frame drops. The config comment from the source reads:
+
+    > "Temporarily disabled due to lag caused by mechanisms that frequently place other blocks. Enable it only if you're sure such mechanisms aren't present in your modpack or won't appear in your field of view too often."
+  </Accordion>
+</AccordionGroup>
+
+## Enabling the ore scanner
+
+Open the config file and set the value to `true`:
+
+```toml reliquified_twilight_forest-common.toml
+#Temporarily disabled due to lag caused by mechanisms that frequently place other blocks.
+#Enable it only if you're sure such mechanisms aren't present in your modpack or won't appear in your field of view too often.
+enabledOreScanner = true
+```
+
+Save the file and restart the game (or the server) for the change to take effect.
+
+<Warning>
+  Only enable `enabledOreScanner` if your world does not use automated block-placing or block-breaking machines (Create, quarries, builders, etc.) in areas that players can see. Enabling it in a modpack with active machinery nearby can cause noticeable server lag and frame drops for everyone in view range.
+</Warning>
+
+## Server vs. client config
+
+<Tip>
+  The `reliquified_twilight_forest-common.toml` file is a **common config**, meaning it applies to both client and server. On a dedicated server, the file lives in the server's `config/` directory. If you want to toggle this setting per-world without affecting other players or worlds on the same installation, place a world-specific config in the `saves/<world_name>/serverconfig/` directory — NeoForge will use that file for that world instead of the global common config.
+</Tip>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Goblin Nose relic" icon="nose" href="/relics/other-relics">
+    See what else the Goblin Nose does beyond ore scanning.
+  </Card>
+  <Card title="Getting started" icon="play" href="/getting-started">
+    Installation and first steps for the mod.
+  </Card>
+</CardGroup>

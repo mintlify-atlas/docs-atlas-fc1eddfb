@@ -1,0 +1,111 @@
+---
+title: 'Installing Reliquified Twilight Forest and Dependencies'
+description: 'How to install Reliquified Twilight Forest on NeoForge 1.21.1, including all required mods: Relics, Twilight Forest, Curios API, and OctoLib.'
+keywords: ['reliquified twilight forest install', 'neoforge mod install', 'relics twilight forest dependencies']
+---
+
+Reliquified Twilight Forest requires several mods to be present before Minecraft will launch. Installing all dependencies is not optional — the game will crash at startup if any required mod is missing. This page walks you through both CurseForge and manual installation methods.
+
+## Required dependencies
+
+You must have every item in this table installed at or above the listed minimum version.
+
+| Mod | Minimum version | Notes |
+|-----|----------------|-------|
+| Minecraft | 1.21.1 | Exact version required |
+| NeoForge | 21.1.93 | Mod loader |
+| Relics | 0.10.7.6 | Core relic and gem system |
+| The Twilight Forest | 4.7.3032 | Dimension, bosses, and loot |
+| Curios API | 9.3.1+1.21.1 | Equipment slot framework |
+| OctoLib | 0.6.0.2 | Shared library from Octo-Studios |
+
+<Warning>
+All six required dependencies must be installed. If any are missing or below the minimum version, the game will crash before reaching the main menu. Check your mod loader log for `LoaderExceptionModCrash` entries if you encounter errors.
+</Warning>
+
+## Optional mods
+
+| Mod | Purpose |
+|-----|---------|
+| Just Enough Items (JEI) | Browse relic and gem crafting recipes in-game |
+
+## Installation
+
+<Tabs>
+  <Tab title="CurseForge App">
+    <Steps>
+      <Step title="Create a 1.21.1 NeoForge profile">
+        Open the CurseForge app, go to **Minecraft**, and click **Create Custom Profile**. Select Minecraft version **1.21.1** and mod loader **NeoForge**. Choose NeoForge version **21.1.148** or newer.
+      </Step>
+      <Step title="Search for the mod">
+        Inside your profile, click **Add More Content** and search for **Reliquified Twilight Forest**. Click **Install** on the result from Octo-Studios.
+
+        Alternatively, visit the mod page directly:
+        [curseforge.com/minecraft/mc-mods/reliquified_twilight_forest](https://www.curseforge.com/minecraft/mc-mods/reliquified_twilight_forest)
+      </Step>
+      <Step title="Install required dependencies">
+        The CurseForge app will prompt you to install required dependencies automatically. Accept all prompts. Verify the following mods appear in your profile's mod list before continuing:
+
+        - Relics
+        - The Twilight Forest
+        - Curios API
+        - OctoLib
+      </Step>
+      <Step title="Install optional mods (recommended)">
+        Search for and install **Just Enough Items (JEI)** if you want to browse recipes in-game. This step is optional.
+      </Step>
+      <Step title="Launch and verify">
+        Click **Play** in the CurseForge app. Watch the NeoForge loading screen — all mods should appear in the loading list. Once the main menu loads, your installation is complete.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Manual install">
+    <Steps>
+      <Step title="Install NeoForge 1.21.1">
+        Download the NeoForge installer for Minecraft 1.21.1 from [neoforged.net](https://neoforged.net). Run the installer JAR with Java and select **Install client** (or server, as needed). Use NeoForge version **21.1.93 or newer**.
+      </Step>
+      <Step title="Locate your mods folder">
+        Open your Minecraft instance directory. The default locations are:
+
+        - **Windows**: `%APPDATA%\.minecraft\mods`
+        - **macOS**: `~/Library/Application Support/minecraft/mods`
+        - **Linux**: `~/.minecraft/mods`
+
+        Create the `mods` folder if it does not exist.
+      </Step>
+      <Step title="Download all required mods">
+        Download the correct versions of each required mod for Minecraft 1.21.1 and place the JAR files in your `mods` folder:
+
+        - **Relics** — version 0.10.7.6 or newer
+        - **The Twilight Forest** — version 4.7.3032 or newer
+        - **Curios API** — version 9.3.1+1.21.1 or newer
+        - **OctoLib** — version 0.6.0.2 or newer
+        - **Reliquified Twilight Forest** — latest version from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/reliquified_twilight_forest)
+      </Step>
+      <Step title="Verify the mods folder">
+        Confirm your `mods` folder contains a JAR file for each of the five required mods above, plus NeoForge itself is installed as the mod loader. No other configuration is needed.
+      </Step>
+      <Step title="Launch Minecraft">
+        Open the Minecraft Launcher, select the NeoForge 1.21.1 profile, and click **Play**. The NeoForge loading screen will list all detected mods. If any required mod is missing, the game will display a crash report naming the missing dependency.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Game crashes immediately on launch">
+    Open the crash report in `.minecraft/crash-reports/` or check the NeoForge log at `.minecraft/logs/latest.log`. Look for lines containing `ModLoadingException` or `Missing or unsupported mandatory dependencies`. The log will name the specific mod that is missing or out of date.
+  </Accordion>
+  <Accordion title="Curios slots are not appearing">
+    Curios API must be installed separately — it is not bundled with Relics or Reliquified Twilight Forest. Confirm `curios-[version].jar` is present in your `mods` folder and is version 9.3.1+1.21.1 or newer.
+  </Accordion>
+  <Accordion title="Relics are not appearing in the Twilight Forest loot tables">
+    Loot table injections apply only to newly generated loot. Chests and boss drops that were already generated before the mod was installed will not contain relics. Enter a fresh area of the Twilight Forest to test.
+  </Accordion>
+</AccordionGroup>
+
+<Info>
+For additional support, join the Octo-Studios Discord: [discord.gg/pHren9yxzW](https://discord.gg/pHren9yxzW)
+</Info>

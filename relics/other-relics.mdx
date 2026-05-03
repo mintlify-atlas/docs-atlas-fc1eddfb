@@ -1,0 +1,315 @@
+---
+title: "Other Relics — Firefly Queen, Parasites & More"
+description: "Reference for the 11 remaining Reliquified Twilight Forest relics, covering their abilities, loot table sources, and notable interactions."
+---
+
+This page covers the eleven relics not detailed on their own pages. Each relic is described below with its source, Curios slot, ability mechanics, and any configuration or upgrade notes.
+
+---
+
+## Firefly Queen
+
+<Info>
+  **Curios slot:** Charm — **Drop source:** Twilight Forest general loot tables.
+</Info>
+
+The Firefly Queen generates **Glowkeeper charges** over time. Each charge is automatically spent to place a Twilight Forest firefly block at your feet when all of the following conditions are met:
+
+- You have at least one charge.
+- You are on the ground and not in a liquid.
+- It is not daytime in a sky-exposed area (sky brightness = 0 or it is night).
+- Block light at your position is 0.
+- The firefly block can survive at that position and the block there can be replaced.
+
+When a firefly is placed, you earn relic experience.
+
+**Stats (Glowkeeper):**
+
+| Stat | Starting range | Per level |
+|---|---|---|
+| Cooldown between charges | 10–7 seconds (200–140 ticks) | −20 ticks |
+| Max charges | 1–3 | +1 |
+
+Leveled with **Square Yellow gems** — max level 5.
+
+---
+
+## Cicada Bottle
+
+<Info>
+  **Curios slot:** Charm — **Drop source:** Twilight Forest general loot tables.
+</Info>
+
+The Cicada Bottle applies the **Cicada Infestation** custom effect to targets you hit. When active, the effect changes the mob's targeting AI globally: **all mobs treat infested targets as a priority attack target**, regardless of faction. Cicadas are also rendered visually crawling around the infested entity.
+
+The chance is checked on `LivingDamageEvent.Post` (damage already applied). The effect is not applied if the target already has it.
+
+**Stats (Cicada Infestation):**
+
+| Stat | Starting range | Per level |
+|---|---|---|
+| Application chance | 10%–20% | +10% |
+| Effect duration | 3–7 seconds (60–140 ticks) | +20 ticks |
+
+Leveled with **Square Green gems** — max level 5.
+
+---
+
+## Twilight Feather
+
+<Info>
+  **Curios slot:** Charm — **Drop source:** Twilight Forest tree cache loot tables.
+</Info>
+
+The Twilight Feather enables **Execution**: a small per-hit chance to instantly kill any target whose current health is **less than your maximum health**. When an execution triggers, the target dies and is replaced by a **Tiny Bird** entity (with a randomly selected variant — red, blue, gold, or brown) that spawns at the victim's eye position.
+
+The execution uses a custom damage type to prevent infinite recursion and to distinguish it from normal damage.
+
+**Stats (Execution):**
+
+| Stat | Starting range | Per level |
+|---|---|---|
+| Execution chance | 0.5%–1.0% | +0.4% |
+
+Leveled with **Square Purple gems** — max level 10.
+
+<Note>
+  The execution chance is intentionally low. At max level (10), the chance reaches approximately 4.5%. The ability is not intended for reliable one-shots; think of it as a random finisher that occasionally activates on weakened targets.
+</Note>
+
+---
+
+## Giant's Glove
+
+<Info>
+  **Curios slot:** Hands — **Drop source:** Twilight Forest Troll cave loot.
+</Info>
+
+The Giant's Glove scales your held item's **visual size and attribute values** using the Oversized Grip ability. Every attribute modifier your mainhand item provides is multiplied by `1 + multiplier`, making weapons hit harder and tools work faster the more you level the glove.
+
+Additionally, the glove adds flat bonuses to:
+- **Block interaction range:** +2.5 × (1 + multiplier)
+- **Entity interaction range:** +2.5 × (1 + multiplier)
+
+The held item is rendered at roughly **2× to 8× visual scale** (depending on level) in third-person, and at **1.25× to ~2.7× scale** in first-person.
+
+**Stats (Oversized Grip):**
+
+| Stat | Starting range | Per level |
+|---|---|---|
+| Attribute multiplier | 5%–15% | +3.5% |
+
+Leveled with **Square Blue gems**.
+
+---
+
+## Goblin Nose
+
+<Info>
+  **Curios slot:** Head — **Drop source:** Twilight Forest Troll cave loot.
+</Info>
+
+The Goblin Nose provides the **Vein Seeker** ability: a **toggleable ore radar** that scans nearby chunks for ore blocks and marks them with golden particles visible through walls.
+
+When active:
+- The **Darkness** effect is applied to you each tick (duration: 30 ticks, ambient), simulating the "closing of normal vision" as your nose takes over.
+- Fog is restricted client-side to the scan radius sphere, hiding everything outside the scan.
+- Ore positions within the radius are highlighted with gold-colored particles — with a rare white sparkle variant.
+- Ore blocks can be **filtered**: insert ore blocks into the Goblin Nose's filter slots to restrict highlighting to only those types.
+
+**Stats (Vein Seeker):**
+
+| Stat | Starting range | Per level |
+|---|---|---|
+| Scan radius | 4–8 blocks | +1.6 blocks |
+| Filter slots | 0 | +1 per upgrade |
+
+Leveled with **Square Green gems** — max level 5.
+
+<Warning>
+  The ore scanner must be enabled in the mod's config file. Check that `enabledOreScanner` is set to `true` in your server or client configuration. If it is disabled, the tooltip displays a red bold warning and the ability will not function.
+</Warning>
+
+---
+
+## Maple Syrup Bottle
+
+<Info>
+  **Curios slot:** Charm — **Drop source:** Labyrinth loot and Stronghold loot.
+</Info>
+
+The Maple Syrup Bottle enables the **Sugar Rush** ability. When you eat a **Maze Wafer** (Twilight Forest item), the relic rolls a chance to consume the wafer without actually removing it from your inventory. Regardless of that roll, eating any Maze Wafer adds `regen_time` ticks to an internal regeneration counter.
+
+While the regeneration counter is positive, **all healing you receive is multiplied** by `1 + regen_multiplier`. This includes natural regeneration, food saturation healing, potions, and any other heal event. The counter ticks down by 1 per tick while equipped.
+
+**Stats (Sugar Rush):**
+
+| Stat | Starting range | Per level |
+|---|---|---|
+| Wafer conservation chance | 10%–20% | +5.5% |
+| Healing multiplier | 30%–50% | +15% |
+| Regen counter per wafer | 7–10 seconds (140–200 ticks) | +20 ticks |
+
+Leveled with **Square Orange gems**.
+
+<Tip>
+  Stack Maze Wafer consumption to extend the regeneration counter before entering combat. Each wafer eaten adds to the same counter, so eating several in sequence gives a long window of boosted healing.
+</Tip>
+
+---
+
+## Invisibility Cloak
+
+<Info>
+  **Curios slot:** Back — **Drop source:** Twilight Forest Hedge maze loot.
+</Info>
+
+The Invisibility Cloak provides two abilities:
+
+**Cosmetic Armor (passive, level 0):** Your equipped armor is hidden visually. This is a purely cosmetic effect — your armor's stats still apply.
+
+**Invisibility / Camouflage:** After you remain **still** (movement speed² below 0.005) **or crouch**, an idle tick counter increments. Once the counter reaches the `duration` threshold, the **Vanishing** effect (from the Relics mod) is applied to you and refreshed every tick while you remain still or crouching. Moving at normal speed removes the effect and resets the counter to 0.
+
+**Stats (Invisibility):**
+
+| Stat | Starting range | Per level |
+|---|---|---|
+| Required idle duration | 8–6 seconds (160–120 ticks) | −10 ticks |
+
+Leveled with **Square Cyan gems**.
+
+<Tip>
+  The Invisibility Cloak rewards patience. Stand still or sneak for the required duration to disappear, then move carefully to maintain the effect. Any significant movement immediately breaks camouflage and restarts the timer.
+</Tip>
+
+---
+
+## Thorn Crown
+
+<Info>
+  **Curios slot:** Head — **Drop source:** Twilight Forest Hedge maze loot.
+</Info>
+
+The Thorn Crown damages and potentially paralyzes every enemy within physical contact range each tick, and makes you immune to all thorn-type damage.
+
+**Thorn Shield (passive, level 0):** Cancels incoming damage from `cactus`, `sweet_berry_bush`, and any damage type whose path contains `"thorn"`. This includes the Twilight Forest's own thorn mechanics.
+
+**Poking (passive):** Each tick, any living entity within a `0.1` block inflation of your bounding box that is not allied to you takes `damage` thorns damage. If the damage lands, there is a `paralyze_chance` that the entity also receives the **Paralysis** effect (from the Relics mod) for `paralyze_duration`.
+
+**Stats (Poking):**
+
+| Stat | Starting range | Per level |
+|---|---|---|
+| Paralyze chance | 5%–10% | +2% |
+| Paralyze duration | 0.5–1 second (10–20 ticks) | +10 ticks |
+| Damage | 1–2 | +0.5 |
+
+Leveled with **Square Green gems**.
+
+---
+
+## Steel Cape
+
+<Info>
+  **Curios slot:** Back — **Drop source:** Twilight Forest Stronghold loot.
+</Info>
+
+The Steel Cape provides the **Iron Guard** ability, which reduces flat incoming damage from non-armor-bypassing hits and fires chain projectiles back at attackers.
+
+On every `LivingDamageEvent.Pre` (non-armor-bypassing damage only):
+
+1. The incoming damage is reduced by the `flat_armor` stat value, with a minimum of 0.001.
+2. If the reduced damage is still positive and a random roll passes `chance`, a **Chain Block projectile** (Twilight Forest entity) is fired toward the attacker.
+
+The Chain Block stuns the attacker on impact.
+
+**Stats (Iron Guard):**
+
+| Stat | Starting range | Per level |
+|---|---|---|
+| Flat damage reduction | 0.2–0.4 | +0.16 |
+| Counter-projectile chance | 10%–25% | +2.5% |
+| Projectile damage | 4–6 | +0.6 |
+| Stun duration | 0.5–1 second (10–20 ticks) | +8 ticks |
+
+Leveled with **Square Cyan gems**.
+
+---
+
+## Parasite 115
+
+<Info>
+  **Curios slot:** Charm — **Drop source:** Twilight Forest Dark Tower loot.
+</Info>
+
+Parasite 115 introduces **Infectious Bloom**: a stacking infection mechanic that deals burst damage to targets over time, and drops Experiment 115 items on kill. It also has a unique **evolution mechanic** — see below.
+
+When you deal 1 or more damage to a target, the relic rolls a chance to create an infection tag on that target. The infection persists for `100 + max_attacks` ticks:
+
+- During the final `max_attacks` ticks, the infection deals `damage` per tick to the target using a custom damage type.
+- When the infected target dies from infection damage, it drops 1–`drops` **Experiment 115** items.
+- Re-hitting an already-infected target refreshes its infection timer.
+
+**Stats (Infectious Bloom):**
+
+| Stat | Starting range | Per level |
+|---|---|---|
+| Infection chance | 7.5%–12.5% | ×36% multiplicative |
+| Max burst attacks | 1–3 | +0.5 |
+| Burst damage per hit | 0.5–1 | ×50% multiplicative |
+| Experiment 115 drops | 1–3 | +1 |
+
+Leveled with **Square Red gems** — max level 5.
+
+### Evolution: Parasite 115 → Parasite 116
+
+When **Parasite 115 is equipped** and the **Ur-Ghast dies as a result of an infection from this relic**, the item in your Curios slot is automatically replaced with a **Parasite 116**. All progression (ability levels, stat quality) is transferred to the evolved form.
+
+<Warning>
+  You **must have Parasite 115 equipped** when the Ur-Ghast is killed by its infection for evolution to trigger. The Ur-Ghast must die specifically from Infectious Bloom damage — equipping the relic after the Ur-Ghast is infected will not count. Bring it into the fight from the start.
+</Warning>
+
+---
+
+## Parasite 116
+
+<Info>
+  **Curios slot:** Charm — **Source:** Evolved from Parasite 115.
+</Info>
+
+Parasite 116 inherits all of Parasite 115's Infectious Bloom ability (with improved base stats) and adds **Rage Consumption**: a resource system that boosts your combat and movement stats based on how much rage you have stored.
+
+**Infectious Bloom (improved):**
+
+| Stat | Base range (116) |
+|---|---|
+| Infection chance | 10%–15% |
+| Max burst attacks | 1–3 |
+| Burst damage | 0.75–1.25 |
+| Experiment 115 drops | 2–5 |
+
+Max level increased to **10**.
+
+**Rage Consumption (requires relic level 5 to unlock):** Eating an **Experiment 115** item while the relic is equipped restores `amount_restored` rage ticks (stored as a counter from 0 to 200). While the rage counter is above 0, the following attribute modifiers scale with `counter / 200 × multiplier`:
+
+| Attribute | Effect |
+|---|---|
+| Attack Damage | +multiplier% (scaled by rage) |
+| Attack Speed | +multiplier% (scaled by rage) |
+| Movement Speed | +multiplier% (scaled by rage) |
+| Step Height | +rage% × 1.5 blocks (up to +1.5 at full rage) |
+
+The rage counter ticks down by 1 per tick, decaying over 200 ticks (10 seconds) from full.
+
+**Stats (Rage Consumption):**
+
+| Stat | Starting range | Per level |
+|---|---|---|
+| Rage restored per Experiment 115 | 50–100 ticks | +20 ticks |
+| Stat multiplier at full rage | 40%–75% | +25% |
+
+Leveled with **Square Orange gems** — max level 5 (requires level 5 unlock).
+
+<Tip>
+  Eat Experiment 115 items (which Parasite 115/116 causes enemies to drop when killed by infection) to fuel Rage Consumption. The more you infect and kill, the more fuel you generate for the buff — creating a self-sustaining combat loop.
+</Tip>

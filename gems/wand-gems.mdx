@@ -1,0 +1,102 @@
+---
+title: 'Wand Gems: Scepter Crafting and Crown Abilities'
+description: 'The 4 Wand Gems dropped by the Lich serve double duty — craft Twilight Forest scepters or slot them into the Lich Crown to unlock combat abilities.'
+---
+
+Wand Gems are a unique subset of gems that serve two purposes at once. The Lich drops each Wand Gem in place of the corresponding scepter that would normally appear in its loot table, so you will always receive at least one per Lich kill. You can either use a Wand Gem to craft the matching Twilight Forest scepter straight away, or insert it into the Lich Crown to unlock a combat ability.
+
+<Info>
+  All four Wand Gems are `WandGemItem` instances in code, which gives them a distinct tooltip reminding you of their dual use. Their in-game rarity is **Uncommon** and they have an enchantment foil effect.
+</Info>
+
+## The 4 Wand Gems
+
+### Absorption Gem
+
+The Absorption Gem replaces the Lifedrain Scepter in the Lich's loot table.
+
+**Lich Crown ability — Will to Live:** When your health drops to 20% or below, the crown activates a lifedrain aura. Every few seconds it damages nearby enemies within range and heals you for a percentage of your max health. The heal is split across all valid targets in range; more enemies means faster restoration per tick. Higher gem levels increase the heal percentage, drain radius, and reduce the activation interval.
+
+### Necromancy Gem
+
+The Necromancy Gem replaces the Zombie Scepter in the Lich's loot table.
+
+**Lich Crown ability — Risen Servants:** The crown periodically spawns loyal mini-zombies that fight alongside you. Each zombie persists until it is killed or the crown is unequipped. Higher gem levels increase the maximum number of zombies that can be active simultaneously, raise their attack damage, and shorten the spawn interval.
+
+### Shielding Gem
+
+The Shielding Gem replaces the Fortification Scepter in the Lich's loot table.
+
+**Lich Crown ability — Fortification:** The crown periodically generates permanent fortification shields around you (using the Twilight Forest fortification shield mechanic). Shields regenerate on a timer whenever you are below the cap. Higher gem levels raise the maximum shield count and reduce the regeneration interval.
+
+### Twilight Gem
+
+The Twilight Gem replaces the Twilight Scepter in the Lich's loot table.
+
+**Lich Crown ability — Twilight Touch:** While wearing the crown, left-clicking an enemy within 64 blocks fires a twilight bolt at the target. This uses the same `TwilightWandBolt` projectile as the Twilight Scepter. Higher gem levels increase bolt damage and projectile speed scale.
+
+## Crafting scepters
+
+Each Wand Gem can be combined with a bone in a shaped crafting recipe to produce the corresponding Twilight Forest scepter. The pattern places the gem in the top-right slot and the bone in the middle-left slot.
+
+<Tabs>
+  <Tab title="Lifedrain Scepter">
+    **Recipe:** Bone + Absorption Gem → Lifedrain Scepter
+
+    ```
+    [ ] [Absorption Gem]
+    [Bone] [ ]
+    ```
+
+    Craft the Lifedrain Scepter without needing a Lich kill to drop one directly.
+  </Tab>
+  <Tab title="Zombie Scepter">
+    **Recipe:** Bone + Necromancy Gem → Zombie Scepter
+
+    ```
+    [ ] [Necromancy Gem]
+    [Bone] [ ]
+    ```
+
+    Craft the Zombie Scepter using a gem from any Lich run.
+  </Tab>
+  <Tab title="Fortification Scepter">
+    **Recipe:** Bone + Shielding Gem → Fortification Scepter
+
+    ```
+    [ ] [Shielding Gem]
+    [Bone] [ ]
+    ```
+
+    Craft the Fortification Scepter using a gem from any Lich run.
+  </Tab>
+  <Tab title="Twilight Scepter">
+    **Recipe:** Bone + Twilight Gem → Twilight Scepter
+
+    ```
+    [ ] [Twilight Gem]
+    [Bone] [ ]
+    ```
+
+    Craft the Twilight Scepter using a gem from any Lich run.
+  </Tab>
+</Tabs>
+
+## Ability stats at a glance
+
+| Gem | Ability | Key stats (base → level 2) |
+|-----|---------|---------------------------|
+| Absorption Gem | Will to Live | Heal %: 0.75% → 1.5% per interval; Radius: 2 → 5 blocks; Interval: 300 → 260 ticks |
+| Necromancy Gem | Risen Servants | Max zombies: 1 → 2; Damage: 2 → 3; Interval: 400 → 320 ticks |
+| Shielding Gem | Fortification | Max shields: 3 → 5; Interval: 200 → 160 ticks |
+| Twilight Gem | Twilight Touch | Bolt damage: 3 → 4; Speed scale: 0.9 → 1.2 |
+
+<Note>
+  "Base" reflects the initial value at gem level 1, and "level 2" reflects the value at gem level 2 (two copies of the gem inserted). All stats continue to scale with each additional copy.
+</Note>
+
+## Balancing scepters vs. crown slots
+
+<Tip>
+  You do not have to choose permanently. Craft a scepter from your first gem drop so you have the tool available immediately, then farm subsequent Lich runs to collect extra copies. Use those extras to level up the corresponding crown ability. This way you benefit from the scepter early and build toward a fully leveled crown over time.
+</Tip>

@@ -1,0 +1,81 @@
+{
+  "projectType": "general",
+  "projectName": "Reliquified Twilight Forest",
+  "projectDescription": "A NeoForge Minecraft mod that adds Relics-style magical items themed around The Twilight Forest, including 18 unique relics, 10 boss-drop gems, and deep compatibility between both mods.",
+  "theme": "palm",
+  "primaryColor": "#7B4FA6",
+  "lightColor": "#A67DD4",
+  "darkColor": "#3D1F6B",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "getting-started"
+            ]
+          },
+          {
+            "group": "Relics",
+            "pages": [
+              "relics/overview",
+              "relics/lich-crown",
+              "relics/hydra-heart",
+              "relics/scaled-cloak",
+              "relics/minotaur-hoof",
+              "relics/deer-antler",
+              "relics/chromatic-cloak",
+              "relics/charm-backpack",
+              "relics/other-relics"
+            ]
+          },
+          {
+            "group": "Gems",
+            "pages": [
+              "gems/overview",
+              "gems/wand-gems",
+              "gems/boss-gems"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/boss-progression",
+              "guides/lich-crown-mastery",
+              "guides/configuration"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "18 unique relics themed around Twilight Forest bosses and biomes",
+    "10 collectible gems that unlock and power up the Lich Crown's abilities",
+    "Loot table injections for major Twilight Forest bosses (Lich, Hydra, Naga, etc.)",
+    "Lich Crown bundle mechanic — insert all 10 gem types for Twilight Sovereign immortality inside the Twilight Forest",
+    "Chromatic Cloak with 16 wool-color-to-effect mappings",
+    "Parasite evolution mechanic — Parasite 115 evolves into Parasite 116 after defeating the Ur-Ghast",
+    "Charm Backpack that preserves and auto-repairs TF life/keeping charms",
+    "Goblin Nose ore-radar with configurable toggle",
+    "Custom mob effect (Cicada Infestation) and two custom damage types"
+  ],
+  "publicApiSurface": [
+    "ExtraDataDamageSource — extended damage source with extra metadata",
+    "OreCache — ore block scanning cache used by Goblin Nose",
+    "BundleLike interface — implemented by bundle-like relic items",
+    "Gem / WandGemItem interfaces — marker interfaces for gem items",
+    "LootEntries constants — TWILIGHT, DARK_TOWER, LABYRINTH loot table references",
+    "RTFConfig — enabledOreScanner config option",
+    "AddItemsWithChanceModifier — global loot modifier for injecting items at a given chance",
+    "ModifyItemsModifier — global loot modifier for replacing loot items",
+    "ItemRegistry — all registered items (relics, gems, broken charms)",
+    "EntityRegistry — HYDRA_FIRE, HYDRA_FIRE_PUDDLE entities",
+    "EffectRegistry — CICADA_INFESTATION mob effect",
+    "DamageTypeRegistry — EXECUTION, INFECTIOUS_BLOOM damage types"
+  ]
+}

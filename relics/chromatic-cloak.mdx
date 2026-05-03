@@ -1,0 +1,86 @@
+---
+title: "Chromatic Cloak — Spectrum Magic Back Relic"
+description: "The Chromatic Cloak is a back-slot relic from the Questing Ram. Store colored wool to apply matching potion effects — all 16 wool colors are supported."
+---
+
+The Chromatic Cloak is a versatile back-slot relic that converts Minecraft's 16 wool colors into a spectrum of potion effects. Stuff wool into the cloak's internal slots, and each piece is consumed over time to apply — and continuously refresh — the corresponding status effect. With enough levels, stacking multiple pieces of the same color amplifies the effect to higher potency.
+
+<Info>
+  **Drop source:** Questing Ram reward pool — 33% chance.<br />
+  **Curios slot:** Back.
+</Info>
+
+## Ability: Wool Storage (Spectrum Magic)
+
+Each tick, the cloak scans its stored wool and checks whether the corresponding effect needs to be (re)applied. A wool item is consumed from the stack if:
+
+- The player does not currently have the effect **or** the effect is about to expire (within the duration offset threshold), **and**
+- The amplifier cap for that color hasn't been reached yet.
+
+Once consumed, the effect is applied for the `duration` stat's duration. Each wool piece consumed adds 1 to the amplifier for that color.
+
+### Stats
+
+| Stat | Starting range | Per level upgrade |
+|---|---|---|
+| Max wool slots | 3–6 | +1 slot |
+| Max stack size per slot | 5–8 | ×1.5 multiplicative |
+| Effect duration | 10–14 seconds (200–280 ticks) | +30 ticks (~1.5 seconds) |
+
+Maximum relic level determined by leveling data (no explicit cap stated; uses default).
+
+## Ability: Effect Stacking (Color Focus)
+
+Requires **relic level 5** and **2 ability points**. When unlocked, stacking multiple pieces of the same wool color in the cloak grants the effect at a higher amplifier (up to the `max_amplifier` cap), making it progressively stronger.
+
+| Stat | Starting range | Per level upgrade |
+|---|---|---|
+| Max amplifier | 2–4 | +1 |
+
+Without Effect Stacking, the amplifier is always 1 (base level of the effect).
+
+<Note>
+  The amplifier displayed to you is one less than what you set in the code — an amplifier value of 2 in the code means "level 2" in-game (which Minecraft displays as "II").
+</Note>
+
+## Wool color → effect mapping
+
+| Wool color | Potion effect |
+|---|---|
+| Red | Health Boost |
+| Orange | Fire Resistance |
+| Yellow | Strength |
+| Lime | Jump Boost |
+| Cyan | Water Breathing |
+| Light Blue | Speed |
+| Blue | Night Vision |
+| Green | Luck |
+| Purple | Resistance |
+| Light Gray | Invisibility |
+| Pink | Slow Falling |
+| Brown | Haste |
+| Gray | Levitation |
+| White | Glowing |
+| Black | Bad Omen |
+| Magenta | Regeneration |
+
+<Note>
+  Night Vision has a longer duration offset threshold (210 ticks) to prevent the characteristic flicker that occurs when Night Vision expires. Health Boost and Absorption have a short offset (10 ticks) to keep them applied tightly.
+</Note>
+
+## How to use the cloak
+
+1. Obtain wool of the colors matching the effects you want.
+2. Right-click the cloak (or open it through the Curios interface) to access its wool slots.
+3. Insert your wool. You can insert up to `max_slots` different colors, each stacking up to `max_stack_size` pieces.
+4. Equip the cloak. The effects activate as the cloak consumes wool each tick.
+
+<Tip>
+  You can run multiple effects simultaneously — one color per slot. Fill all available slots for maximum coverage. At higher levels you have enough slots and stack size to sustain several effects indefinitely, especially effects with shorter durations like Strength or Speed.
+</Tip>
+
+## Leveling
+
+| Source | Gem |
+|---|---|
+| Wool Storage | Square Blue |

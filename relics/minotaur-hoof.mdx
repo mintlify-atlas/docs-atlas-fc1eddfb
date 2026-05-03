@@ -1,0 +1,57 @@
+---
+title: "Minotaur Hoof — Sprint Momentum Feet Relic"
+description: "The Minotaur Hoof is a feet-slot relic dropped by the Minoshroom. Build sprint momentum to deal AoE damage and reduce incoming damage while sprinting."
+---
+
+The Minotaur Hoof channels the Minoshroom's relentless charge. The longer you sprint without stopping, the more movement speed, knockback resistance, and step height you accumulate — and at full momentum, every enemy brushing against you gets knocked back and dealt damage while your own damage intake is reduced.
+
+<Info>
+  **Drop source:** The Minoshroom — 33% chance per kill. The **Frenzy Gem** also drops from the Minoshroom at 33%, which unlocks the Lich Crown's Frenzy ability.<br />
+  **Curios slot:** Feet.
+</Info>
+
+## Ability: Momentum Rush (Stampede)
+
+The hoof tracks a **momentum counter** (internally named `time`) that ranges from 0 to 60 ticks. Each tick you spend sprinting adds 1 to the counter; each tick you aren't sprinting subtracts 1. At **60/60 (maximum momentum)**, the hoof is fully active.
+
+### Scaling attributes (passive)
+
+As your momentum counter builds from 0 to 60, the following attribute modifiers scale proportionally:
+
+| Attribute | Effect |
+|---|---|
+| Movement Speed | Adds up to `max_speed_multiplier × 100%` of your base speed as bonus speed |
+| Knockback Resistance | Scales from 0 to full (100%) knockback resistance at max momentum |
+| Step Height | Adds +0.55 blocks of step height at max momentum only (binary — off below max) |
+
+### Stats
+
+| Stat | Starting range | Per level upgrade |
+|---|---|---|
+| Max speed multiplier | 25%–30% | +10% |
+| Damage reduction | 25%–30% | ×12.5% multiplicative |
+| AoE damage | 1–2 | +1 |
+
+### AoE damage (active at max momentum)
+
+When the counter reaches 60, any living entity within a very tight bounding box around you (`inflate(0.025)`) is hit each tick with the `damage` stat as player attack damage. This effectively deals damage to enemies you physically run into at full speed.
+
+### Damage reduction (active at max momentum)
+
+At full momentum, incoming damage is multiplied by `clamp(1 - damage_reduction, 0, 1)`. At the starting value of 25–30%, this reduces all incoming hits by roughly a quarter.
+
+<Tip>
+  Build momentum before entering a fight. Sprinting for 3 seconds (60 ticks) from a safe distance means you arrive at full Stampede power — maximum speed bonus, near-full knockback resistance, and active damage reduction from the first hit. Stopping to attack or taking a hit that interrupts your sprint resets the counter downward immediately.
+</Tip>
+
+## Leveling
+
+| Source | Gem |
+|---|---|
+| Momentum Rush | Square Purple |
+
+Initial leveling cost: 100 XP. Step: 125 XP per additional level.
+
+<Note>
+  All attributes added by the Minotaur Hoof are removed cleanly when the relic is unequipped. The momentum counter also resets to 0 on unequip.
+</Note>

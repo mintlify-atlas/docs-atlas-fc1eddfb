@@ -1,0 +1,102 @@
+---
+title: "Lich Crown — The Gem-Bundle Head Relic"
+description: "The Lich Crown is a head-slot bundle relic dropped by the Lich. Insert all 10 gem types to unlock every ability and achieve Twilight Sovereign immortality."
+---
+
+The Lich Crown is the flagship relic of Reliquified Twilight Forest. Unlike every other relic, its abilities aren't leveled through experience — they're **unlocked by inserting specific gems** directly into the crown. Each gem type activates one ability, and inserting all 10 different gem types simultaneously triggers a special permanent effect: immortality while you remain inside the Twilight Forest dimension.
+
+<Info>
+  **Drop source:** The Lich — 33% chance per kill.<br />
+  **Curios slot:** Head.
+</Info>
+
+## How the gem bundle mechanic works
+
+The Lich Crown functions as a bundle-like container that holds gems instead of items. To unlock an ability:
+
+1. Obtain the required gem. Most gems drop from Twilight Forest bosses at 33% chance; the Vengeful Gem drops from the Naga and the Frost Gem drops from the Snow Queen.
+2. Open the crown's interface (right-click while holding it, or interact through your Curios screen).
+3. Insert the gem into the crown. The ability activates immediately and scales with the number of that gem you insert — more gems of the same type increase the ability's level.
+
+The crown starts with space for **1–3 gems** (depending on initial quality) and gains additional slots as `soulbound_gems` levels up via experience, to a maximum of 15 gem slots at max level.
+
+<Note>
+  Gem-based abilities cannot be upgraded or reset through the normal Relics upgrade system. Their level is determined entirely by how many of the matching gem you have inserted. To reduce an ability's level, remove gems from the crown.
+</Note>
+
+## Passive: Bone Pact
+
+While the Lich Crown is equipped, **all skeletons treat you as a non-target** — they will not initiate attacks against you and will not retaliate if they were hurt by another entity in a way that implicates you. Skeletons will still attack other players who do not have the crown equipped.
+
+This effect applies globally: any skeleton that spawns into the world has its targeting AI modified to ignore crown-wearers.
+
+## Active: Twilight Touch
+
+While the Twilight Gem is inserted and the `twilight` ability is unlocked, you can **fire a Twilight Wand Bolt** by left-clicking while looking at a distant living entity within 64 blocks. The bolt deals direct damage and grants experience to the crown when it hits.
+
+The bolt is launched client-side via `LaunchTwilightBoltPacket` and behaves identically to the bolt fired by the Twilight Forest Wand of the Lich.
+
+## Gem abilities reference
+
+| Gem | Ability | Effect |
+|---|---|---|
+| Shielding Gem | **Fortification** | Periodically regenerates Twilight Forest fortification shields up to a configurable maximum |
+| Necromancy Gem | **Zombie** | Spawns loyal zombie minions at a set interval; minions persist until they expire or are dismissed |
+| Twilight Gem | **Twilight Touch** | Enables the left-click bolt attack; bolt damage and speed scale with gem count |
+| Absorption Gem | **Lifedrain** | Passively drains health from nearby enemies and heals you; triggers when your health drops below 20% |
+| Frost Gem | **Frostbite** | Your attacks apply freeze ticks to targets, slowing and eventually stunning them |
+| Fire Gem | **Biome Burn** | Scales your outgoing damage upward based on the base temperature of the biome you're standing in |
+| Vengeful Gem | **Vendetta** | After an enemy damages you, your next hit on that enemy within a time window deals bonus damage |
+| Ether Gem | **Ethereal Guard** | Projectiles that would hit you are absorbed (up to a maximum count) before a cooldown resets the counter |
+| Carminite Gem | **Mirror Leech** | On a random chance per incoming hit, reflects the damage back to the attacker and heals you for the same amount |
+| Frenzy Gem | **Frenzy** | Each unique enemy you hit in quick succession adds an additive damage multiplier; hitting a repeated target or timing out resets the stack |
+
+## Special: Twilight Sovereign
+
+When you have **at least one of every gem type** inserted simultaneously — all 10 gem abilities active at the same time — the `twilight_sovereign` ability activates. While this condition is met and you are inside the **Twilight Forest dimension**, you receive the **Immortality** status effect every 45 ticks (2.25 seconds), making you impossible to kill.
+
+```
+Condition: all 10 gem abilities must be active (gem count ≥ 1 for each)
+Location:  must be inside the Twilight Forest dimension
+Effect:    Immortality (duration: 45 ticks, refreshed continuously)
+```
+
+<Warning>
+  Twilight Sovereign only functions **inside the Twilight Forest**. If you leave the dimension, the immortality effect will expire and not be reapplied until you return.
+</Warning>
+
+## Gem slot capacity
+
+The number of gems the crown can hold is controlled by the `soulbound_gems` ability, which **does** use the standard experience-leveling system:
+
+| Stat | Starting value | Per level |
+|---|---|---|
+| Gem slots | 1–3 (based on initial quality) | +1 per upgrade |
+| Maximum slots | 15 (at max level 15) | — |
+
+Inserting more gems than the crown currently has slots for is not possible. If you level down or reset `soulbound_gems`, excess gems are automatically dropped from the crown.
+
+<Tip>
+  Level `soulbound_gems` first before trying to insert all 10 gem types. At low levels you won't have enough slots to activate Twilight Sovereign.
+</Tip>
+
+## Leveling the crown
+
+The Lich Crown's `soulbound_gems` ability uses the standard Relics experience system to increase the number of available gem slots. It accepts experience from Square gems of specific colors, one per gem ability:
+
+| Ability | XP gem color |
+|---|---|
+| Fortification | Square Yellow |
+| Will to Live (Lifedrain) | Square Red |
+| Twilight Touch | Square Blue |
+| Risen Servants (Zombie) | Square Green |
+| Frostbite | Square Cyan |
+| Biome Burn | Square Red |
+| Ethereal Guard | Square Purple |
+| Vendetta | Square Yellow |
+| Mirror Leech | Square Red |
+| Frenzy | Square Orange |
+
+<Info>
+  Leveling `soulbound_gems` increases the maximum number of gem slots the crown can hold. All gem-based abilities are leveled by inserting more copies of their respective gem — not through the standard XP system.
+</Info>

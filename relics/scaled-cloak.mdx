@@ -1,0 +1,55 @@
+---
+title: "Scaled Cloak — Wall Crawling and Dodge Back Relic"
+description: "The Scaled Cloak is a back-slot relic dropped by the Naga. It lets you climb walls and dodge attacks from enemies you're looking directly at."
+---
+
+The Scaled Cloak is a mobility and evasion relic built around the Naga's slithering agility. It gives you two complementary abilities: the ability to cling to and climb vertical surfaces, and a chance to completely dodge incoming attacks from enemies you're maintaining eye contact with.
+
+<Info>
+  **Drop source:** The Naga — 33% chance per kill. The **Vengeful Gem** also drops from the Naga at 33%, which unlocks the Lich Crown's Vendetta ability.<br />
+  **Curios slot:** Back.
+</Info>
+
+## Ability: Wall Crawler
+
+While wearing the Scaled Cloak and moving into a wall, you **cling to vertical surfaces** rather than sliding down them. The climbing mechanic is detected client-side through horizontal collision detection:
+
+- When you collide horizontally with a block, the cloak sets your vertical movement to a small upward value (`+0.1`) if your wall-climbing time is still available, or a slow downward drift (`-0.07`) once it's expired.
+- A server packet (`ScaledCloakWallClimbPacket`) is sent each tick to synchronize the climbing state with the server.
+
+The `max_time` stat controls how long you can sustain wall contact before you begin to slide:
+
+| Stat | Starting range | Per level upgrade |
+|---|---|---|
+| Max climb time | 3–5 seconds (60–100 ticks) | +40 ticks (~2 seconds) |
+
+Maximum level is **10**. The ability is leveled using **Square Yellow gems**.
+
+## Ability: Elusive Stare
+
+When you are **looking directly at the entity that is attacking you**, there is a `chance` per incoming hit that the damage is completely negated. The check uses a line-of-sight raycast:
+
+1. A ray is cast from your eyes up to **100 blocks** in the direction you're looking.
+2. The first entity hit by that ray is compared to the source of the incoming damage.
+3. If they match and the random roll succeeds, the `LivingIncomingDamageEvent` is cancelled.
+
+This ability requires **relic level 5** to unlock and costs **2 ability points**.
+
+| Stat | Starting range | Per level upgrade |
+|---|---|---|
+| Dodge chance | 10%–25% | +10% |
+
+Maximum level is **10**. The ability is leveled using **Square Orange gems**.
+
+<Tip>
+  Elusive Stare rewards active engagement: face your attacker while fighting to maximize your effective dodge chance. It won't help against ranged attacks from enemies you can't see, projectiles that are off-screen, or area damage not attributed to a specific attacker.
+</Tip>
+
+## Leveling sources
+
+| Source | Gem |
+|---|---|
+| Wall Crawler | Square Yellow |
+| Elusive Stare | Square Orange |
+
+Maximum relic level: **15**.

@@ -1,0 +1,59 @@
+---
+title: 'Boss Gems: Crown-Exclusive Twilight Forest Drops'
+description: 'Six crown-only gems dropped at 33% from specific Twilight Forest bosses. Each unlocks a unique Lich Crown ability — collect all six for Twilight Sovereign.'
+---
+
+Boss Gems are the six gems that can only be obtained by defeating specific Twilight Forest bosses. Unlike Wand Gems, they have no crafting recipe and serve a single purpose: slotting into the Lich Crown to unlock powerful combat abilities. Each boss drops its paired gem at a 33% chance, so expect to run most bosses multiple times if you want to level up their abilities.
+
+<Info>
+  Boss Gems are registered as plain `GemItem` instances — they share the same **Uncommon** rarity and enchantment foil as Wand Gems, but their tooltip indicates crown-only use.
+</Info>
+
+## All 6 boss gems
+
+| Gem | Source boss | Ability | Summary |
+|-----|-------------|---------|---------|
+| Frost Gem | Snow Queen (33%) | Frostbite | Stacks freeze ticks on hit |
+| Carminite Gem | Ur-Ghast (33%) | Mirror Leech | Chance to reflect damage and heal |
+| Vengeful Gem | Naga (33%) | Vendetta | Damage multiplier vs. attackers |
+| Frenzy Gem | Minoshroom (33%) | Frenzy | Stacking multiplier per unique target hit |
+| Ether Gem | Knight Phantom (33%) | Ethereal Transformation | Projectiles phase through you |
+| Fire Gem | Hydra (33%) | Heat Concentration | Damage scales with biome temperature |
+
+## Frost Gem — Snow Queen
+
+**Ability: Frostbite.** Every hit you land on an enemy adds a stack of freeze ticks to that target. As frozen ticks accumulate on the target, they suffer the Freezing debuff, and at a sufficient threshold the freeze causes armor-piercing damage. Higher gem levels increase the number of freeze ticks added per hit (base: 80 ticks at level 1; 100 ticks at level 2), accelerating how quickly enemies reach the freeze threshold.
+
+## Carminite Gem — Ur-Ghast
+
+**Ability: Mirror Leech.** Each time an enemy deals damage to you, the crown has a chance to reflect the full original damage back to the attacker and heal you for the same amount. The chance is 5% at level 1 and 10% at level 2. Higher gem levels increase the reflection chance. When the effect triggers, the incoming hit to you is fully negated.
+
+## Vengeful Gem — Naga
+
+**Ability: Vendetta.** When an enemy hits you, the crown tags that entity with a Vendetta mark for a short window. While the mark is active, your next hit against that marked enemy deals bonus damage. The mark expires after a brief period (base: 6 ticks / 0.3 seconds at level 1; 10 ticks / 0.5 seconds at level 2) — you need to retaliate quickly. Higher gem levels extend the mark duration and increase the damage multiplier (base: +25% at level 1; +50% at level 2).
+
+## Frenzy Gem — Minoshroom
+
+**Ability: Frenzy.** Each time you hit a new unique enemy in sequence, the crown adds an additive damage multiplier to your attacks. Hitting the same enemy again resets the Frenzy stack. The multiplier resets after roughly 100 ticks without switching targets, and is also cleared when any enemy you have damaged dies. Higher gem levels increase the additive bonus gained per new unique target (base: +2.5% per target at level 1; +5% at level 2).
+
+## Ether Gem — Knight Phantom
+
+**Ability: Ethereal Transformation.** The crown causes incoming projectiles to phase through you, canceling the hit entirely, up to a maximum count. Once that count is reached, the ability enters a cooldown before resetting. Higher gem levels raise the maximum number of projectiles that can be blocked before cooldown (base: 3 at level 1; 6 at level 2) and reduce the cooldown duration (base: 300 ticks at level 1; 200 ticks at level 2).
+
+## Fire Gem — Hydra
+
+**Ability: Heat Concentration.** Your attack damage is multiplied based on the base temperature of the biome you are currently in. The effect only activates in biomes with a temperature above 0.5 (warm and hot biomes). The multiplier is calculated as `1 + multiplier × (temperature × 10 − 5)`. Higher gem levels increase the base multiplier value (base: 2% per temperature unit at level 1; 5% at level 2).
+
+<Note>
+  Heat Concentration does nothing in cold biomes (temperature ≤ 0.5). Inside the Twilight Forest, most biomes are temperate, so you may see moderate bonuses. The ability is most effective in hot overworld biomes if you carry the crown there.
+</Note>
+
+## Planning your boss runs
+
+<Tip>
+  To unlock Twilight Sovereign — the full-immortality effect granted when all 10 gem types are in the crown simultaneously — you need all 6 of these Boss Gems in addition to all 4 Wand Gems. Plan a complete boss-clear route: Naga → Lich → Minoshroom → Knight Phantom → Ur-Ghast → Hydra → Snow Queen. Each boss also drops other relics, so a full clear yields significant rewards beyond the gems alone.
+</Tip>
+
+<Warning>
+  At a 33% drop rate, you are not guaranteed a gem every kill. Budget 2–3 attempts per boss for each gem you need, especially if you are also farming duplicates to level up abilities.
+</Warning>
